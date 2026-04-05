@@ -1,0 +1,121 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh; /* allow page to grow */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* start from top, not center */
+  background: linear-gradient(135deg, #7f1634, #fef0f5);
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  color: white;
+  overflow-x: hidden; /* only block sideways scroll */
+}
+
+.container {
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(40px, 7vw, 70px);
+  text-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.main-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(18px, 3vw, 24px);
+}
+
+/* IMAGE GALLERY */
+.image-gallery {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.photo {
+  width: 45%;
+  max-width: 180px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+}
+
+.photo:hover {
+  transform: scale(1.05);
+}
+
+/* BUTTON */
+button {
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: #ff4b7d;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: #ff4b7d;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* MESSAGE */
+.hidden {
+  opacity: 0;
+  max-width: 600px;
+  line-height: 1.7;
+  white-space: pre-line;
+  transform: translateY(20px);
+  transition: all 1s ease;
+}
+
+.hidden.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* FLOATING HEARTS */
+.hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  bottom: 0;
+  font-size: 20px;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100vh);
+    opacity: 0;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .photo {
+    width: 40%;
+  }
+}

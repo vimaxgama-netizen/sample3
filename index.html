@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beautiful Morning ❤️</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Great+Vibes&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body onclick="startMusic()">
+
+  <!-- FLOATING HEARTS -->
+  <div class="hearts"></div>
+
+  <div class="container">
+
+    <h1> Hey you 😘</h1>
+
+    <p class="main-text">
+      I have something special for you...
+    </p>
+
+    <!-- IMAGES SIDE BY SIDE -->
+    <div class="image-gallery">
+      <img src="sample1.png" class="photo">
+      <img src="sample2.png" class="photo">
+    </div>
+
+    <!-- BUTTON -->
+    <button onclick="showMessage()">Open Message 💌</button>
+
+    <!-- MESSAGE -->
+    <p id="hiddenMessage" class="hidden">
+      You are so cute, i mean not just you looks,
+      but your personality too, the things you say are cute
+      your voice is cute, your laugh is cute,
+      your smile is cute. You are so perfect. ❤️
+    </p>
+
+  </div>
+
+  <!-- AUDIO -->
+  <audio id="music" loop>
+    <source src="deire.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- SCRIPT -->
+  <script>
+    function showMessage() {
+      document.getElementById("hiddenMessage").classList.add("show");
+    }
+
+    // autoplay on first tap
+    function startMusic() {
+      let music = document.getElementById("music");
+      music.play().catch(() => {});
+      document.body.onclick = null; // only trigger once
+    }
+
+    // create floating hearts
+    const heartsContainer = document.querySelector(".hearts");
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+
+</body>
+</html>
